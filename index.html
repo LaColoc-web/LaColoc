@@ -2,7 +2,7 @@
 <html lang="fr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Coloc Paris 14e</title>
+<title>Coloc à deux</title>
 <meta name="claude:search" content="Tableau de bord de recherche d'appartement en colocation à deux : annonces de location avec loyer, surface, temps de trajet vers deux adresses réglables, filtres et suivi de chaque annonce (contactée, visite, dossier). Cartes de sélection en haut, tableau filtrable en dessous, menu de réglages derrière une icône d'engrenage. Pensé aussi pour le téléphone.">
 <meta name="theme-color" content="#2f6b4f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,6 +32,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-
 .bar .bi{display:flex;align-items:center;gap:10px;min-width:0}
 .bar .bi span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;padding:0}
+.bar #msgb{margin-left:auto}.bar #msgb+.icon{margin-left:-4px}
 .icon:hover{border-color:var(--accent);color:var(--accent)}
 .wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:36px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0;text-wrap:balance}
@@ -62,6 +63,7 @@ a{color:var(--accent)}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card a.go{margin-top:auto;font-weight:600;font-size:14px;text-decoration:none}
 .trk{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:8px}.who>span{flex:0 0 3.4em;font-size:12px;font-weight:600;color:var(--muted)}.who>select.st{flex:1;min-width:0}
 select.st{width:100%;font-weight:600}
 select.st[data-s="int"],select.st[data-s="con"],select.st[data-s="vis"],select.st[data-s="vu"],select.st[data-s="dos"]{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 select.st[data-s="ok"]{background:var(--accent);color:var(--surface);border-color:transparent}
@@ -80,7 +82,7 @@ table{border-collapse:collapse;width:100%;min-width:1000px;font-size:13.5px}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
 td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-td.trk2{min-width:185px}
+td.trk2{min-width:240px}
 tr:last-child td{border-bottom:0}
 .itin{font-size:12px;white-space:nowrap}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
@@ -142,7 +144,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 
 <div class="bar">
   <div class="bi"><b>Coloc à deux</b><span id="barsub"></span></div>
-  <button class="icon" id="gear" type="button" aria-label="Personnaliser : adresses et sauvegarde du suivi" title="Personnaliser">
+    <button class="icon" id="gear" type="button" aria-label="Personnaliser : adresses et sauvegarde du suivi" title="Personnaliser">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
   </button>
 </div>
@@ -173,8 +175,8 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 
 <div class="wrap">
   <header>
-    <h1>Coloc à deux, autour du 14e</h1>
-    <p class="sub">Recherche du 27 novembre 2026 sur Leboncoin, Bien'ici, PAP et Gens de Confiance. Seules restent les annonces avec 2 chambres et au moins 35 m². Les doublons entre sites sont fusionnés. Mis à jour le 7 décembre avec les annonces trouvées par la veille quotidienne depuis le 29/11, puis élargi à tout Paris sur SeLoger (SeLoger et Facebook ajoutés entre-temps). Le 9 décembre, élargi aux loyers de 1 601 à 2 500 € CC sur tout Paris et la petite couronne sud.</p>
+    <h1>Coloc à deux</h1>
+    <p class="sub">Des appartements à louer à deux, avec deux vraies chambres et au moins 35 m², à Paris et dans la petite couronne sud. Les annonces viennent de Leboncoin, SeLoger, Bien'ici, PAP, Gens de Confiance et Facebook ; une veille quotidienne ajoute les nouvelles, et les doublons entre sites sont fusionnés. Filtre par zone, loyer ou temps de trajet, suis chaque annonce avec son statut, et règle tes deux adresses de trajet avec l'engrenage ⚙️. Ton suivi reste enregistré dans ce navigateur.</p>
     <div class="crit" id="crit"></div>
     <div class="stats" id="stats"></div>
   </header>
@@ -739,10 +741,13 @@ function updLabels(){
 const ST=[["","Pas encore traitée"],["int","À contacter"],["con","Contactée"],["vis","Visite prévue"],["vu","Visitée"],["dos","Dossier envoyé"],["ok","Retenue"],["no","Écartée"],["off","Plus disponible"]];
 const GO=["int","con","vis","vu","dos","ok"];
 let S=LS.get("coloc-suivi",{});
-const st=d=>(S[d.u]&&S[d.u].s)||"";
-function setS(u,p){const o={...(S[u]||{}),...p,at:Date.now()};if(!o.s&&!o.n)delete S[u];else S[u]=o;LS.set("coloc-suivi",S);}
-const trk=d=>{const s=st(d),n=(S[d.u]&&S[d.u].n)||"";
- return `<select class="st" data-u="${esc(d.u)}" data-s="${s}" aria-label="Suivi de l'annonce ${esc(d.v)}">${ST.map(([v,l])=>`<option value="${v}"${v===s?" selected":""}>${l}</option>`).join("")}</select>
+const WHO=[""];
+const sk=i=>i?"s"+i:"s",FK=[...WHO.map((_,i)=>sk(i)),"n"];
+const sts=d=>WHO.map((_,i)=>(S[d.u]&&S[d.u][sk(i)])||"");
+const st=d=>{const a=sts(d);return a.find(s=>["no","off"].includes(s))||a.filter(s=>GO.includes(s)).sort((x,y)=>GO.indexOf(y)-GO.indexOf(x))[0]||""};
+function setS(u,p){const t=Date.now(),o={...(S[u]||{}),...p,at:t};for(const k in p)o["t_"+k]=t;if(!FK.some(k=>o[k]))delete S[u];else S[u]=o;LS.set("coloc-suivi",S);}
+const trk=d=>{const n=(S[d.u]&&S[d.u].n)||"";
+ return sts(d).map((s,i)=>{const sel=`<select class="st" data-u="${esc(d.u)}" data-i="${i}" data-s="${s}" aria-label="Suivi${WHO[i]?" de "+WHO[i]:""} pour l'annonce ${esc(d.v)}">${ST.map(([v,l])=>`<option value="${v}"${v===s?" selected":""}>${l}</option>`).join("")}</select>`;return WHO[i]?`<div class="who"><span>${WHO[i]}</span>${sel}</div>`:sel}).join("")+`
  <details class="nt"${n?" open":""}><summary>${n?"Note":"Ajouter une note"}</summary><textarea class="nt" data-u="${esc(d.u)}" rows="2" aria-label="Note sur l'annonce ${esc(d.v)}">${esc(n)}</textarea></details>`};
 
 // ---- Rendu ----
@@ -778,7 +783,7 @@ function render(){
 function renderAll(){compute();updLabels();renderStats();renderCards();render();}
 
 // ---- Événements ----
-document.addEventListener("change",e=>{const t=e.target;if(t.matches("select.st")){setS(t.dataset.u,{s:t.value});renderStats();renderCards();render();}});
+document.addEventListener("change",e=>{const t=e.target;if(t.matches("select.st")){setS(t.dataset.u,{[sk(+t.dataset.i||0)]:t.value});renderStats();renderCards();render();}});
 let tmr;document.addEventListener("input",e=>{const t=e.target;if(t.matches("textarea.nt")){clearTimeout(tmr);tmr=setTimeout(()=>{setS(t.dataset.u,{n:t.value});renderStats();},400);}});
 // Zone : chaque arrondissement et chaque ville hors Paris, avec le nombre d'annonces
 {const cnt={};D.forEach(d=>{const k=zk(d);cnt[k]=(cnt[k]||0)+1});const ks=Object.keys(cnt),ar=ks.filter(k=>/^Paris \d/.test(k)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6))),vi=ks.filter(k=>!/^Paris \d/.test(k)).sort((a,b)=>a.localeCompare(b,"fr"));const np=D.filter(d=>d.z!=="pc").length,nc=D.length-np;const o=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
@@ -819,9 +824,11 @@ $("slots").addEventListener("submit",async e=>{e.preventDefault();const i=+e.tar
 $("slots").addEventListener("click",e=>{const b=e.target.closest("[data-reset]");if(!b)return;CFG[+b.dataset.reset]=null;saveCfg();renderSlots();});
 $("exp").addEventListener("click",async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$("impmsg").textContent="Suivi copié ("+Object.keys(S).length+" annonces). Colle-le dans l'autre téléphone.";}catch(e){$("imp").value=t;$("imp").select();$("impmsg").textContent="Copie automatique refusée : le texte est sélectionné ci-dessus, copie-le à la main.";}});
 $("impgo").addEventListener("click",()=>{let o;try{o=JSON.parse($("imp").value);if(!o||typeof o!=="object"||Array.isArray(o))throw 0;}catch(e){$("impmsg").textContent="Ce texte n'est pas un suivi copié depuis cette page.";return;}
- const urls=new Set(D.map(d=>d.u));let n=0;for(const[u,x]of Object.entries(o)){if(!urls.has(u)||!x||typeof x!=="object")continue;const s=ST.some(([v])=>v===x.s)?x.s:"",nt=typeof x.n==="string"?x.n.slice(0,2000):"",at=+x.at||0;
-  if(!S[u]||(S[u].at||0)<at){if(s||nt){S[u]={s,n:nt,at};n++;}}}
+ const urls=new Set(D.map(d=>d.u));let n=0;for(const[u,x]of Object.entries(o)){if(!urls.has(u)||!x||typeof x!=="object")continue;const cur={...(S[u]||{})};let ch=0;
+  for(const k of FK){const v=x[k],ok=k==="n"?typeof v==="string":ST.some(([w])=>w===v);if(!ok)continue;const ti=+x["t_"+k]||+x.at||0,tc=+cur["t_"+k]||+cur.at||0;if(ti>tc&&cur[k]!==(k==="n"?v.slice(0,2000):v)){cur[k]=k==="n"?v.slice(0,2000):v;cur["t_"+k]=ti;cur.at=Math.max(+cur.at||0,ti);ch=1;}}
+  if(ch){if(FK.some(k=>cur[k]))S[u]=cur;else delete S[u];n++;}}
  LS.set("coloc-suivi",S);$("imp").value="";$("impmsg").textContent=n+" annonce"+(n>1?"s":"")+" mise"+(n>1?"s":"")+" à jour.";renderAll();});
+
 
 renderCrit();
 renderAll();
